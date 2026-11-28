@@ -1595,20 +1595,301 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     planet.material.map.dispose();
     planet.material.dispose();
 
-    rings.geometry.dispose();
-    ringMaterial.map.dispose();
-    ringMaterial.dispose();
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-    outerRing.geometry.dispose();
-    outerRing.material.dispose();
+const host = document.getElementById('saturnScene');
+const canvas = document.getElementById('saturnCanvas');
 
-    atmosphere.geometry.dispose();
-    atmosphere.material.dispose();
+if (host && canvas) {
+  try {
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true
+    });
 
-    renderer.dispose();
-  }, { once: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(host.clientWidth, host.clientHeight, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
 
-})();
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      34,
+      host.clientWidth / host.clientHeight,
+      0.1,
+      100
+    );
+    camera.position.set(0, 0.25, 8.8);
+
+    scene.add(new THREE.AmbientLight(0xc6d5ff, 0.75));
+
+    const sunlight = new THREE.DirectionalLight(0xffdfb0, 3.2);
+    sunlight.position.set(-5, 3, 6);
+    scene.add(sunlight);
+
+    const blueRim = new THREE.DirectionalLight(0x6c9dff, 1.5);
+    blueRim.position.set(4, -2, -5);
+    scene.add(blueRim);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // Saturn's atmospheric bands
+    const textureCanvas = document.createElement('canvas');
+    textureCanvas.width = 2048;
+    textureCanvas.height = 1024;
+
+    const ctx = textureCanvas.getContext('2d');
+
+    const bands = [
+      '#98714f', '#d2b087', '#b58a62',
+      '#e1c49a', '#a77b56', '#d9b88c',
+      '#98704f', '#e3cba5', '#b68a62',
+      '#d8b58a', '#98704f', '#dfc39b'
+    ];
+
+    bands.forEach((color, i) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(
+        0,
+        i * textureCanvas.height / bands.length,
+        textureCanvas.width,
+        textureCanvas.height / bands.length + 2
+      );
+    });
+
+    for (let i = 0; i < 1800; i++) {
+      ctx.fillStyle = Math.random() > 0.5
+        ? 'rgba(255,235,200,.06)'
+        : 'rgba(45,30,20,.06)';
+      ctx.fillRect(
+        Math.random() * 2048,
+        Math.random() * 1024,
+        20 + Math.random() * 180,
+        1 + Math.random() * 4
+      );
+    }
+
+    const planetTexture = new THREE.CanvasTexture(textureCanvas);
+    planetTexture.colorSpace = THREE.SRGBColorSpace;
+
+    const planet = new THREE.Mesh(
+      new THREE.SphereGeometry(1.62, 128, 96),
+      new THREE.MeshStandardMaterial({
+        map: planetTexture,
+        roughness: 0.96
+      })
+    );
+
+    group.add(planet);
+
+    // Ring texture with visible divisions
+    const ringCanvas = document.createElement('canvas');
+    ringCanvas.width = 2048;
+    ringCanvas.height = 64;
+
+    const ringCtx = ringCanvas.getContext('2d');
+    const gradient = ringCtx.createLinearGradient(0, 0, 2048, 0);
+
+    gradient.addColorStop(0, 'rgba(145,105,70,.2)');
+    gradient.addColorStop(.1, 'rgba(225,194,150,.8)');
+    gradient.addColorStop(.22, 'rgba(165,120,80,.65)');
+    gradient.addColorStop(.32, 'rgba(35,28,24,.08)');
+    gradient.addColorStop(.4, 'rgba(215,183,140,.8)');
+    gradient.addColorStop(.55, 'rgba(235,207,165,.9)');
+    gradient.addColorStop(.65, 'rgba(45,34,27,.08)');
+    gradient.addColorStop(.73, 'rgba(195,157,112,.7)');
+    gradient.addColorStop(.88, 'rgba(225,195,150,.75)');
+    gradient.addColorStop(1, 'rgba(130,95,65,.1)');
+
+    ringCtx.fillStyle = gradient;
+    ringCtx.fillRect(0, 0, 2048, 64);
+
+    for (let i = 0; i < 700; i++) {
+      ringCtx.fillStyle = Math.random() > 0.5
+        ? 'rgba(255,240,210,.12)'
+        : 'rgba(30,23,19,.14)';
+      ringCtx.fillRect(
+        Math.random() * 2048,
+        0,
+        1 + Math.random() * 3,
+        64
+      );
+    }
+
+    const ringTexture = new THREE.CanvasTexture(ringCanvas);
+    ringTexture.colorSpace = THREE.SRGBColorSpace;
+
+    const ringGroup = new THREE.Group();
+    ringGroup.rotation.x = THREE.MathUtils.degToRad(72);
+    ringGroup.rotation.z = THREE.MathUtils.degToRad(-10);
+    group.add(ringGroup);
+
+    const ringMaterial = new THREE.MeshStandardMaterial({
+      map: ringTexture,
+      color: 0xd9c09b,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.95,
+      roughness: 1,
+      depthWrite: false
+    });
+
+    const rings = new THREE.Mesh(
+      new THREE.RingGeometry(2.05, 3.05, 256),
+      ringMaterial
+    );
+    rings.rotation.x = -Math.PI / 2;
+    ringGroup.add(rings);
+
+    const outerRing = new THREE.Mesh(
+      new THREE.RingGeometry(3.06, 3.22, 256),
+      new THREE.MeshBasicMaterial({
+        color: 0xa88a69,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.25,
+        depthWrite: false
+      })
+    );
+    outerRing.rotation.x = -Math.PI / 2;
+    ringGroup.add(outerRing);
+
+    // Golden atmospheric edge
+    const atmosphere = new THREE.Mesh(
+      new THREE.SphereGeometry(1.68, 96, 64),
+      new THREE.ShaderMaterial({
+        uniforms: {
+          glowColor: { value: new THREE.Color(0xe8c99d) }
+        },
+        vertexShader: `
+          varying vec3 normalView;
+          varying vec3 positionView;
+          void main() {
+            vec4 p = modelViewMatrix * vec4(position, 1.0);
+            normalView = normalize(normalMatrix * normal);
+            positionView = -p.xyz;
+            gl_Position = projectionMatrix * p;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 glowColor;
+          varying vec3 normalView;
+          varying vec3 positionView;
+          void main() {
+            float rim = 1.0 - max(
+              dot(normalize(normalView), normalize(positionView)),
+              0.0
+            );
+            float alpha = pow(rim, 3.0) * 0.48;
+            gl_FragColor = vec4(glowColor, alpha);
+          }
+        `,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        side: THREE.BackSide,
+        depthWrite: false
+      })
+    );
+
+    group.add(atmosphere);
+
+    // Drag to rotate
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let speedX = 0;
+    let speedY = 0;
+
+    canvas.addEventListener('pointerdown', e => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!dragging) return;
+
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+
+      lastX = e.clientX;
+      lastY = e.clientY;
+
+      speedY = dx * 0.006;
+      speedX = dy * 0.004;
+
+      group.rotation.y += speedY;
+      group.rotation.x += speedX;
+    });
+
+    const stopDrag = () => dragging = false;
+    canvas.addEventListener('pointerup', stopDrag);
+    canvas.addEventListener('pointercancel', stopDrag);
+    canvas.addEventListener('lostpointercapture', stopDrag);
+
+    // Resize
+    const resize = () => {
+      const width = Math.max(1, host.clientWidth);
+      const height = Math.max(1, host.clientHeight);
+
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    };
+
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(host);
+
+    // Render
+    let running = true;
+    let frame;
+
+    function animate() {
+      if (!running) return;
+
+      frame = requestAnimationFrame(animate);
+
+      if (!dragging) {
+        group.rotation.y += 0.0015 + speedY;
+        group.rotation.x += speedX;
+        speedX *= 0.94;
+        speedY *= 0.94;
+      }
+
+      planet.rotation.y += 0.001;
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('pagehide', () => {
+      running = false;
+      cancelAnimationFrame(frame);
+      resizeObserver.disconnect();
+      planet.geometry.dispose();
+      planet.material.dispose();
+      planetTexture.dispose();
+      rings.geometry.dispose();
+      ringMaterial.dispose();
+      ringTexture.dispose();
+      outerRing.geometry.dispose();
+      outerRing.material.dispose();
+      atmosphere.geometry.dispose();
+      atmosphere.material.dispose();
+      renderer.dispose();
+    }, { once: true });
+
+  } catch (error) {
+    console.error('Saturn renderer failed:', error);
+    host.innerHTML = '<p style="color:#c8d8f5;text-align:center;padding:40px">Saturn could not load. Please refresh.</p>';
+  }
+}
 </script>
   
 </body>
