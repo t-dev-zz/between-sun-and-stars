@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#070b18">
 <title>Between Sun and Stars</title>
-<meta name="description" content="A little universe beyond the ordinary.">
+<meta name="description" content="Explore two extraordinary worlds: Saturn and the Moon.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +17,7 @@
   --bg: #070b18;
   --blue: #a7caff;
   --muted: #9aa9c4;
+  --glass: rgba(255,255,255,.075);
 }
 
 * {
@@ -27,6 +28,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
@@ -43,7 +45,7 @@ body::before {
   inset: 0;
   z-index: -3;
   background:
-    radial-gradient(ellipse at 50% 35%, #1a3157 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 25%, #1a3157 0%, transparent 48%),
     radial-gradient(ellipse at 10% 90%, #15294a 0%, transparent 45%),
     radial-gradient(ellipse at 95% 80%, #17203b 0%, transparent 45%),
     #070b18;
@@ -53,9 +55,9 @@ body::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: 10;
   pointer-events: none;
-  opacity: .13;
+  opacity: .11;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E");
 }
 
@@ -64,6 +66,7 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: -1;
+  overflow: hidden;
 }
 
 .star {
@@ -77,11 +80,11 @@ body::after {
 }
 
 @keyframes twinkle {
-  from { opacity: .18; transform: scale(.7); }
+  from { opacity: .15; transform: scale(.7); }
   to { opacity: .95; transform: scale(1.5); }
 }
 
-/* LIQUID GLASS SYSTEM */
+/* GLASS */
 
 .glass {
   position: relative;
@@ -93,7 +96,7 @@ body::after {
   );
   border: 1px solid rgba(255,255,255,.2);
   box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.28),
+    inset 0 1px 1px rgba(255,255,255,.25),
     inset 0 -1px 1px rgba(255,255,255,.05),
     0 15px 50px rgba(0,0,0,.25),
     0 0 35px rgba(125,170,255,.055);
@@ -109,77 +112,63 @@ body::after {
   pointer-events: none;
   background: linear-gradient(
     120deg,
-    rgba(255,255,255,.19),
+    rgba(255,255,255,.17),
     transparent 24%,
     transparent 70%,
     rgba(180,210,255,.08)
   );
-  opacity: .65;
 }
 
 .glass > * {
   position: relative;
 }
 
-/* SMALL FLOATING SATURN BUTTON */
+/* NAVIGATION */
 
-.saturn-corner {
+nav {
   position: fixed;
-  top: 22px;
-  left: 16px;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  z-index: 1000;
-
+  top: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 560px);
+  padding: 12px 18px;
+  border-radius: 50px;
+  z-index: 20;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 6px;
-  padding-left: 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 
-  background: rgba(255,255,255,.15);
-  border: 1px solid rgba(255,255,255,.25);
-
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
-
-  box-shadow:
-    inset 0 1px 2px rgba(255,255,255,.2),
-    0 5px 20px rgba(0,0,0,.2);
-
+.nav-brand {
+  color: #dce9ff;
+  font-size: 10px;
+  letter-spacing: 2px;
+  white-space: nowrap;
   text-decoration: none;
-  transition: transform .3s ease, background .3s ease;
 }
 
-.saturn-corner span {
-  display: block;
-  width: 25px;
-  height: 4px;
-  border-radius: 10px;
-  background: white;
+.nav-links {
+  display: flex;
+  gap: 19px;
 }
 
-.saturn-corner span:last-child {
-  width: 17px;
+.nav-links a {
+  color: #b4c4df;
+  text-decoration: none;
+  font-size: 10px;
+  transition: .3s;
 }
 
-.saturn-corner:hover {
-  transform: scale(1.06);
-  background: rgba(255,255,255,.22);
-}
-
-.saturn-corner:active {
-  transform: scale(.92);
+.nav-links a:hover {
+  color: white;
 }
 
 /* HERO */
 
 .hero {
-  min-height: 880px;
-  min-height: min(920px, 92svh);
-  padding: 80px 20px 65px;
+  min-height: 100svh;
+  padding: 120px 20px 60px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -189,23 +178,23 @@ body::after {
 
 .brand-name {
   color: #c5d9f8;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 5px;
-  margin-bottom: 28px;
+  margin-bottom: 25px;
 }
 
-.orbit-stage {
-  width: 260px;
-  height: 250px;
+.hero-scene {
+  width: 280px;
+  height: 270px;
   display: grid;
   place-items: center;
   position: relative;
-  margin-bottom: 32px;
-  perspective: 800px;
+  margin-bottom: 20px;
+  perspective: 900px;
 }
 
-.planet-glow {
+.hero-glow {
   position: absolute;
   width: 200px;
   height: 200px;
@@ -215,9 +204,9 @@ body::after {
   opacity: .18;
 }
 
-.planet {
-  width: 145px;
-  height: 145px;
+.hero-planet {
+  width: 150px;
+  height: 150px;
   position: relative;
   border-radius: 50%;
   background:
@@ -228,34 +217,23 @@ body::after {
       #718abf 75%,
       #334d7d 100%);
   box-shadow:
-    inset -17px -15px 30px rgba(20,35,80,.5),
+    inset -20px -18px 32px rgba(20,35,80,.5),
     inset 5px 6px 18px rgba(255,255,255,.55),
-    0 0 35px rgba(151,190,255,.35),
-    0 0 100px rgba(104,151,235,.17);
-  transition: transform .25s ease;
+    0 0 45px rgba(151,190,255,.35);
+  transition: transform .2s ease;
 }
 
-.planet::after {
-  content: "";
+.hero-orbit {
   position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 25% 20%, rgba(255,255,255,.32), transparent 45%);
-}
-
-.orbit-ring {
-  position: absolute;
-  width: 245px;
-  height: 90px;
+  width: 250px;
+  height: 92px;
   border: 1px solid rgba(192,221,255,.55);
   border-radius: 50%;
   transform: rotate(-25deg);
-  box-shadow:
-    0 0 14px rgba(135,190,255,.12),
-    inset 0 0 12px rgba(135,190,255,.08);
+  box-shadow: 0 0 14px rgba(135,190,255,.12);
 }
 
-.orbit-ring::after {
+.hero-orbit::after {
   content: "";
   position: absolute;
   top: 5px;
@@ -271,7 +249,7 @@ body::after {
   color: #a9c6ef;
   font-size: 10px;
   letter-spacing: 5px;
-  margin-bottom: 23px;
+  margin-bottom: 22px;
 }
 
 h1 {
@@ -279,16 +257,17 @@ h1 {
   font-size: clamp(43px, 8vw, 82px);
   font-weight: 400;
   line-height: 1.13;
-  letter-spacing: -2.5px;
+  letter-spacing: -2px;
 }
 
-h1 span {
+h1 span,
+.section-heading span {
   color: #a9caff;
   font-style: italic;
 }
 
 .description {
-  max-width: 410px;
+  max-width: 420px;
   color: #aebbd2;
   font-size: 14px;
   line-height: 2;
@@ -296,20 +275,18 @@ h1 span {
 }
 
 .cta {
-  margin-top: 35px;
+  margin-top: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 17px 27px;
+  padding: 16px 27px;
   border-radius: 50px;
   color: white;
-  font-family: inherit;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 2px;
   text-decoration: none;
-  cursor: pointer;
-  transition: .35s;
+  transition: .3s;
 }
 
 .cta:hover {
@@ -318,17 +295,16 @@ h1 span {
 }
 
 .scroll-hint {
-  margin-top: 65px;
+  margin-top: 55px;
   color: #8d9db8;
   font-size: 9px;
   letter-spacing: 3px;
 }
 
-/* UNIVERSE SECTION */
+/* GENERAL SECTIONS */
 
 section {
-  padding: 100px 22px;
-  scroll-margin-top: 50px;
+  padding: 95px 22px;
 }
 
 .section-heading {
@@ -338,7 +314,7 @@ section {
 
 .section-heading p {
   color: #9ebce8;
-  font-size: 10px;
+  font-size: 9px;
   letter-spacing: 4px;
   margin-bottom: 17px;
 }
@@ -349,61 +325,276 @@ section {
   font-weight: 400;
 }
 
-.section-heading span {
-  color: #a8c9ff;
-  font-style: italic;
-}
+/* DESTINATIONS */
 
-.cards {
-  width: min(100%, 900px);
+.destination-grid {
+  width: min(100%, 850px);
   margin: auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }
 
-.card {
-  min-height: 215px;
-  padding: 25px 22px;
-  border-radius: 24px;
-  transition: .4s ease;
+.destination {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 28px;
+  min-height: 210px;
+  border-radius: 25px;
+  transition: .35s ease;
 }
 
-.card:hover {
+.destination:hover {
   transform: translateY(-7px);
   border-color: rgba(185,218,255,.5);
   box-shadow: 0 20px 60px rgba(80,130,220,.13);
 }
 
-.card-icon {
-  font-size: 24px;
-  margin-bottom: 35px;
+.destination-icon {
+  font-size: 28px;
+  margin-bottom: 25px;
 }
 
-.card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  font-weight: 400;
+.destination h3 {
+  font: 400 26px 'Playfair Display', serif;
   margin-bottom: 10px;
 }
 
-.card p {
-  color: #9aa9c4;
+.destination p {
+  color: #a5b4ce;
   font-size: 12px;
   line-height: 1.8;
 }
 
-/* DREAM SECTION */
+.destination-label {
+  display: inline-block;
+  margin-top: 20px;
+  color: #b8d2ff;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* WORLD SECTIONS */
+
+.world {
+  min-height: 620px;
+  padding-top: 110px;
+}
+
+.world-layout {
+  width: min(100%, 1000px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.world-copy {
+  padding: 35px;
+  border-radius: 28px;
+}
+
+.world-kicker {
+  color: #a9c6ef;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.world-copy h3 {
+  font: 400 clamp(25px, 4vw, 37px)/1.3 'Playfair Display', serif;
+  margin-bottom: 18px;
+}
+
+.world-copy > p:not(.world-kicker) {
+  color: #aebbd2;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.fact {
+  border-top: 1px solid rgba(255,255,255,.18);
+  padding-top: 12px;
+}
+
+.fact strong {
+  display: block;
+  color: #d7e6ff;
+  font: 400 20px 'Playfair Display', serif;
+}
+
+.fact span {
+  display: block;
+  color: #91a4c4;
+  font-size: 9px;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+
+.back-link {
+  display: inline-block;
+  color: #b8d2ff;
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+/* SATURN VISUAL */
+
+.saturn-scene {
+  height: 390px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+.saturn-glow {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: #e5b77b;
+  filter: blur(90px);
+  opacity: .18;
+}
+
+.saturn {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  z-index: 2;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 9px,
+      rgba(120,77,43,.2) 10px 14px,
+      rgba(255,231,190,.15) 15px 22px
+    ),
+    radial-gradient(circle at 30% 24%,
+      #fff0c8,
+      #d9b17d 35%,
+      #a97850 70%,
+      #4e392f 100%);
+  box-shadow:
+    inset -30px -18px 38px #251b20,
+    inset 12px 8px 20px rgba(255,255,255,.4),
+    0 0 45px rgba(229,185,125,.2);
+  transition: transform .2s ease;
+}
+
+.ring-back {
+  position: absolute;
+  width: 335px;
+  height: 115px;
+  border-radius: 50%;
+  transform: rotateX(68deg) rotate(-18deg);
+  border: 22px solid rgba(196,159,113,.65);
+  box-shadow:
+    0 0 0 9px rgba(225,201,166,.23),
+    0 0 0 22px rgba(155,125,99,.28);
+}
+
+.ring-front {
+  position: absolute;
+  z-index: 3;
+  width: 335px;
+  height: 115px;
+  border-radius: 50%;
+  transform: rotateX(68deg) rotate(-18deg);
+  border: 18px solid transparent;
+  border-bottom-color: rgba(224,190,145,.85);
+  border-left-color: rgba(193,158,117,.65);
+  filter: drop-shadow(0 4px 4px rgba(0,0,0,.3));
+}
+
+/* MOON VISUAL */
+
+.moon-scene {
+  height: 390px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  perspective: 900px;
+}
+
+.moon-glow {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: #cbd8ee;
+  filter: blur(90px);
+  opacity: .15;
+}
+
+.moon {
+  width: 245px;
+  height: 245px;
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 28% 24%,
+      transparent 0 5%,
+      rgba(72,75,80,.3) 5.5% 8%,
+      transparent 8.5%),
+    radial-gradient(circle at 65% 35%,
+      rgba(68,70,75,.32) 0 8%,
+      transparent 8.5%),
+    radial-gradient(circle at 40% 70%,
+      rgba(80,82,85,.28) 0 11%,
+      transparent 11.5%),
+    radial-gradient(circle at 75% 75%,
+      rgba(60,62,66,.22) 0 5%,
+      transparent 5.5%),
+    radial-gradient(circle at 32% 25%,
+      #e5e1d7,
+      #aaa9a4 45%,
+      #65666b 78%,
+      #282b35 100%);
+  box-shadow:
+    inset -30px -18px 45px #171c2a,
+    inset 10px 8px 22px rgba(255,255,255,.4),
+    0 0 60px rgba(197,211,235,.17);
+  transition: transform .2s ease;
+}
+
+.moon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: .65;
+  background:
+    radial-gradient(ellipse at 30% 40%, transparent 0 8%, rgba(70,70,70,.17) 9% 10%, transparent 11%),
+    radial-gradient(ellipse at 55% 20%, transparent 0 5%, rgba(70,70,70,.2) 6% 7%, transparent 8%),
+    radial-gradient(ellipse at 70% 65%, transparent 0 7%, rgba(70,70,70,.2) 8% 9%, transparent 10%);
+}
+
+/* QUOTE */
 
 .quote-section {
-  padding: 80px 22px 120px;
+  padding: 75px 22px 120px;
   text-align: center;
 }
 
 .quote-card {
   max-width: 650px;
   margin: auto;
-  padding: 48px 25px;
+  padding: 50px 25px;
   border-radius: 30px;
 }
 
@@ -423,7 +614,7 @@ section {
 .quote-card p {
   margin-top: 18px;
   color: #9daec9;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 2px;
 }
 
@@ -431,7 +622,7 @@ footer {
   padding: 28px 15px 40px;
   text-align: center;
   color: #7788a5;
-  font-size: 10px;
+  font-size: 9px;
   letter-spacing: 3px;
 }
 
@@ -439,45 +630,98 @@ footer span {
   color: #b5d1ff;
 }
 
-/* TABLET AND MOBILE */
+/* MOBILE */
 
-@media(max-width: 650px) {
+@media(max-width: 700px) {
+  nav {
+    padding: 11px 15px;
+  }
+
+  .nav-brand {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
 
   .hero {
-    min-height: 830px;
-    padding-top: 60px;
+    min-height: 850px;
+    padding-top: 110px;
   }
 
   .brand-name {
     font-size: 9px;
     letter-spacing: 3px;
-    margin-bottom: 25px;
   }
 
-  .orbit-stage {
+  .hero-scene {
     transform: scale(.9);
-    margin-bottom: 25px;
   }
 
   h1 {
     letter-spacing: -1.5px;
   }
 
-  .cards {
+  .destination-grid {
     grid-template-columns: 1fr;
-    max-width: 390px;
+    max-width: 420px;
   }
 
-  .card {
-    min-height: 180px;
+  .destination {
+    min-height: 190px;
   }
 
-  .card-icon {
-    margin-bottom: 23px;
+  .world {
+    padding-top: 75px;
+  }
+
+  .world-layout {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .world-copy {
+    padding: 27px 22px;
+  }
+
+  .saturn-scene,
+  .moon-scene {
+    height: 300px;
+  }
+
+  .saturn {
+    width: 160px;
+    height: 160px;
+  }
+
+  .ring-back,
+  .ring-front {
+    width: 280px;
+    height: 95px;
+  }
+
+  .moon {
+    width: 215px;
+    height: 215px;
+  }
+
+  .facts {
+    gap: 8px;
+  }
+
+  .fact strong {
+    font-size: 17px;
   }
 
   section {
-    padding-top: 75px;
+    padding-left: 18px;
+    padding-right: 18px;
   }
 }
 
@@ -495,22 +739,25 @@ footer span {
 
 <div class="stars" id="stars"></div>
 
-<!-- FLOATING SATURN SHORTCUT -->
-<a href="saturn.html" class="saturn-corner" aria-label="Explore Saturn">
-  <span></span>
-  <span></span>
-</a>
+<nav class="glass">
+  <a href="#home" class="nav-brand">BETWEEN SUN AND STARS</a>
+  <div class="nav-links">
+    <a href="#universe">Explore</a>
+    <a href="#saturn">Saturn</a>
+    <a href="#moon">Moon</a>
+  </div>
+</nav>
 
 <main id="home">
 
   <div class="hero">
 
-    <div class="brand-name">BETWEEN SUN AND STARS</div>
+    <div class="brand-name">A LITTLE UNIVERSE OF OUR OWN</div>
 
-    <div class="orbit-stage" id="orbit">
-      <div class="planet-glow"></div>
-      <div class="orbit-ring"></div>
-      <div class="planet" id="planet"></div>
+    <div class="hero-scene" id="heroScene">
+      <div class="hero-glow"></div>
+      <div class="hero-orbit"></div>
+      <div class="hero-planet" id="heroPlanet"></div>
     </div>
 
     <div class="eyebrow">SOMEWHERE IN THE INFINITE</div>
@@ -519,12 +766,12 @@ footer span {
 
     <p class="description">
       A little universe beyond the ordinary.
-      A place to pause, explore, and get lost
-      somewhere between reality and imagination.
+      Two worlds waiting to be discovered.
+      Somewhere between reality and imagination.
     </p>
 
-    <a href="saturn.html" class="cta glass">
-      EXPLORE SATURN <span>↗</span>
+    <a href="#universe" class="cta glass">
+      ENTER THE UNIVERSE <span>↗</span>
     </a>
 
     <div class="scroll-hint">SCROLL TO DISCOVER ↓</div>
@@ -536,35 +783,131 @@ footer span {
 <section id="universe">
 
   <div class="section-heading">
-    <p>A WORLD BEYOND THE ORDINARY</p>
-    <h2>Find your <span>somewhere.</span></h2>
+    <p>CHOOSE YOUR DESTINATION</p>
+    <h2>Two worlds. <span>One universe.</span></h2>
   </div>
 
-  <div class="cards">
+  <div class="destination-grid">
 
-    <article class="card glass">
-      <div class="card-icon">✧</div>
-      <h3>The cosmos</h3>
-      <p>Infinite possibilities, distant lights and beautiful unknowns.</p>
-    </article>
+    <a href="#saturn" class="destination glass">
+      <div class="destination-icon">♄</div>
+      <h3>Saturn</h3>
+      <p>A world of gas, ice and magnificent rings. Step into the ringed giant.</p>
+      <span class="destination-label">EXPLORE SATURN ↗</span>
+    </a>
 
-    <article class="card glass">
-      <div class="card-icon">☾</div>
-      <h3>The silence</h3>
-      <p>A little space to breathe, disappear and find yourself again.</p>
-    </article>
-
-    <article class="card glass">
-      <div class="card-icon">✦</div>
-      <h3>The dream</h3>
-      <p>Somewhere between what is real and what could be.</p>
-    </article>
+    <a href="#moon" class="destination glass">
+      <div class="destination-icon">☾</div>
+      <h3>The Moon</h3>
+      <p>Our closest celestial neighbour. Quiet, ancient and full of stories.</p>
+      <span class="destination-label">EXPLORE THE MOON ↗</span>
+    </a>
 
   </div>
 
 </section>
 
-<section class="quote-section" id="dream">
+<section class="world" id="saturn">
+
+  <div class="section-heading">
+    <p>DESTINATION 01 · THE RINGED GIANT</p>
+    <h2>Meet <span>Saturn.</span></h2>
+  </div>
+
+  <div class="world-layout">
+
+    <div class="saturn-scene" id="saturnScene">
+      <div class="saturn-glow"></div>
+      <div class="ring-back"></div>
+      <div class="saturn" id="saturnPlanet"></div>
+      <div class="ring-front"></div>
+    </div>
+
+    <div class="world-copy glass">
+
+      <p class="world-kicker">THE SIXTH PLANET FROM THE SUN</p>
+
+      <h3>A giant made of gas, wrapped in ice and wonder.</h3>
+
+      <p>
+        Saturn is famous for its spectacular ring system:
+        countless icy fragments, from tiny grains to enormous
+        chunks, orbiting a world of incredible scale.
+      </p>
+
+      <div class="facts">
+        <div class="fact">
+          <strong>10.7h</strong>
+          <span>Approx. length of a day</span>
+        </div>
+        <div class="fact">
+          <strong>29.4</strong>
+          <span>Earth years per orbit</span>
+        </div>
+        <div class="fact">
+          <strong>9.5 AU</strong>
+          <span>Average distance from Sun</span>
+        </div>
+      </div>
+
+      <a href="#universe" class="back-link">← BACK TO DESTINATIONS</a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="world" id="moon">
+
+  <div class="section-heading">
+    <p>DESTINATION 02 · OUR CELESTIAL NEIGHBOUR</p>
+    <h2>Hello, <span>Moon.</span></h2>
+  </div>
+
+  <div class="world-layout">
+
+    <div class="moon-scene" id="moonScene">
+      <div class="moon-glow"></div>
+      <div class="moon" id="moonPlanet"></div>
+    </div>
+
+    <div class="world-copy glass">
+
+      <p class="world-kicker">EARTH'S ONLY NATURAL SATELLITE</p>
+
+      <h3>Close enough to see. Far enough to dream.</h3>
+
+      <p>
+        Its ancient surface holds the scars of billions of years.
+        The same familiar face has watched over Earth for ages,
+        while the Moon quietly travels around our planet.
+      </p>
+
+      <div class="facts">
+        <div class="fact">
+          <strong>384,400</strong>
+          <span>Average distance in km</span>
+        </div>
+        <div class="fact">
+          <strong>27.3</strong>
+          <span>Days per orbit</span>
+        </div>
+        <div class="fact">
+          <strong>1/6</strong>
+          <span>Earth's gravity</span>
+        </div>
+      </div>
+
+      <a href="#universe" class="back-link">← BACK TO DESTINATIONS</a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="quote-section">
 
   <div class="quote-card glass">
     <div class="quote-mark">✧</div>
@@ -579,35 +922,53 @@ footer span {
 </footer>
 
 <script>
+/* STAR FIELD */
+
 const starField = document.getElementById('stars');
 
-for (let i = 0; i < 120; i++) {
+for (let i = 0; i < 140; i++) {
   const star = document.createElement('div');
   star.className = 'star';
+
   star.style.left = Math.random() * 100 + '%';
   star.style.top = Math.random() * 100 + '%';
-  star.style.setProperty('--duration', (2 + Math.random() * 4) + 's');
+
+  star.style.setProperty(
+    '--duration',
+    (2 + Math.random() * 4) + 's'
+  );
+
   star.style.animationDelay = Math.random() * 4 + 's';
+
   starField.appendChild(star);
 }
 
-/* PLANET INTERACTION */
+/* SUBTLE PLANET INTERACTION */
 
-const orbit = document.getElementById('orbit');
-const planet = document.getElementById('planet');
+function addPlanetMotion(sceneId, planetId, strength = 12) {
+  const scene = document.getElementById(sceneId);
+  const planet = document.getElementById(planetId);
 
-orbit.addEventListener('pointermove', (event) => {
-  const rect = orbit.getBoundingClientRect();
-  const x = (event.clientX - rect.left) / rect.width - .5;
-  const y = (event.clientY - rect.top) / rect.height - .5;
+  if (!scene || !planet) return;
 
-  planet.style.transform =
-    `translate(${x * 15}px, ${y * 15}px)`;
-});
+  scene.addEventListener('pointermove', (event) => {
+    const rect = scene.getBoundingClientRect();
 
-orbit.addEventListener('pointerleave', () => {
-  planet.style.transform = 'translate(0,0)';
-});
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+    planet.style.transform =
+      `translate(${x * strength}px, ${y * strength}px)`;
+  });
+
+  scene.addEventListener('pointerleave', () => {
+    planet.style.transform = 'translate(0,0)';
+  });
+}
+
+addPlanetMotion('heroScene', 'heroPlanet', 15);
+addPlanetMotion('saturnScene', 'saturnPlanet', 12);
+addPlanetMotion('moonScene', 'moonPlanet', 12);
 </script>
 
 </body>
