@@ -143,6 +143,7 @@ nav {
   font-size: 13px;
   letter-spacing: 3px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .nav-links {
@@ -156,11 +157,16 @@ nav {
   text-decoration: none;
   font-size: 11px;
   transition: .3s;
+  white-space: nowrap;
 }
 
 .nav-links a:hover {
   color: white;
   text-shadow: 0 0 12px #b4d6ff;
+}
+
+.nav-links a[href="saturn.html"] {
+  color: #b8d2ff;
 }
 
 /* HERO */
@@ -422,16 +428,22 @@ footer span {
 
 @media(max-width: 650px) {
   nav {
-    padding: 0 18px;
+    padding: 0 15px;
     min-height: 56px;
+    width: 94%;
   }
 
   .nav-links {
-    gap: 15px;
+    gap: clamp(8px, 2.5vw, 15px);
   }
 
   .nav-links a {
-    font-size: 10px;
+    font-size: clamp(9px, 2.5vw, 10px);
+  }
+
+  .logo {
+    font-size: 11px;
+    letter-spacing: 2px;
   }
 
   .hero {
@@ -466,6 +478,25 @@ footer span {
   }
 }
 
+@media(max-width: 360px) {
+  nav {
+    padding: 0 11px;
+  }
+
+  .nav-links {
+    gap: 7px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  .logo {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+}
+
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -485,6 +516,7 @@ footer span {
   <div class="nav-links">
     <a href="#home">Home</a>
     <a href="#universe">Universe</a>
+    <a href="saturn.html">Saturn</a>
     <a href="#dream">Dream</a>
   </div>
 </nav>
@@ -509,8 +541,8 @@ footer span {
       somewhere between reality and imagination.
     </p>
 
-    <a href="#universe" class="cta glass">
-      ENTER THE UNIVERSE <span>↗</span>
+    <a href="saturn.html" class="cta glass">
+      EXPLORE SATURN <span>↗</span>
     </a>
 
     <div class="scroll-hint">SCROLL TO DISCOVER ↓</div>
@@ -575,7 +607,6 @@ for (let i = 0; i < 120; i++) {
   starField.appendChild(star);
 }
 
-// Responsive interaction for the celestial sphere
 const orbit = document.getElementById('orbit');
 const planet = document.getElementById('planet');
 
