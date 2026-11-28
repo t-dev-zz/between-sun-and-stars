@@ -121,39 +121,33 @@ body::after {
   position: relative;
 }
 
-/* FLOATING SATURN CORNER OPTION */
+/* SMALL FLOATING SATURN BUTTON */
 
 .saturn-corner {
   position: fixed;
-  top: 74px;
-  left: 8px;
-  width: 132px;
-  height: 132px;
+  top: 22px;
+  left: 16px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  z-index: 20;
+  z-index: 1000;
 
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 13px;
-  padding-left: 38px;
+  gap: 6px;
+  padding-left: 14px;
 
-  background: linear-gradient(
-    145deg,
-    rgba(255,255,255,.19),
-    rgba(255,255,255,.075)
-  );
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
 
-  border: 1.5px solid rgba(255,255,255,.25);
-
-  backdrop-filter: blur(28px) saturate(170%);
-  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
 
   box-shadow:
     inset 0 1px 2px rgba(255,255,255,.2),
-    inset 0 -1px 2px rgba(255,255,255,.06),
-    0 12px 35px rgba(0,0,0,.3);
+    0 5px 20px rgba(0,0,0,.2);
 
   text-decoration: none;
   transition: transform .3s ease, background .3s ease;
@@ -161,23 +155,23 @@ body::after {
 
 .saturn-corner span {
   display: block;
-  width: 54px;
-  height: 6px;
-  border-radius: 20px;
-  background: #fff;
+  width: 25px;
+  height: 4px;
+  border-radius: 10px;
+  background: white;
 }
 
 .saturn-corner span:last-child {
-  width: 36px;
+  width: 17px;
 }
 
 .saturn-corner:hover {
-  transform: scale(1.05);
+  transform: scale(1.06);
   background: rgba(255,255,255,.22);
 }
 
 .saturn-corner:active {
-  transform: scale(.94);
+  transform: scale(.92);
 }
 
 /* HERO */
@@ -448,24 +442,6 @@ footer span {
 /* TABLET AND MOBILE */
 
 @media(max-width: 650px) {
-
-  .saturn-corner {
-    top: 74px;
-    left: 8px;
-    width: 100px;
-    height: 100px;
-    padding-left: 28px;
-    gap: 10px;
-  }
-
-  .saturn-corner span {
-    width: 42px;
-    height: 5px;
-  }
-
-  .saturn-corner span:last-child {
-    width: 28px;
-  }
 
   .hero {
     min-height: 830px;
