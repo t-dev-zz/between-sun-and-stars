@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>Between Sun and Stars</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap');
+
+:root {
+  --bg: #080d1b;
+  --blue: #8cbaff;
+  --white: #f1f5ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, #172d55 0%, transparent 48%),
+    radial-gradient(ellipse at 85% 85%, #15213e 0%, transparent 45%);
+  z-index: -2;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 8px #b9d9ff;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+
+nav {
+  position: relative;
+  width: min(90%, 900px);
+  margin: 25px auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ffffff20;
+  border-radius: 50px;
+  background: #ffffff0c;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 8px 40px #0003, inset 0 1px #ffffff20;
+}
+
+.logo {
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+.nav-label {
+  color: #a9b9d4;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+main {
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 22px 80px;
+}
+
+.orbit {
+  width: 210px;
+  height: 210px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: 48px;
+}
+
+.sun {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff4dc, #d9c5ae 28%, #9bb8e6 65%, #627eae);
+  box-shadow:
+    0 0 35px #9dcaff55,
+    0 0 90px #76a9ff35,
+    inset -12px -10px 30px #364b80;
+  animation: float 6s ease-in-out infinite;
+}
+
+.ring {
+  position: absolute;
+  width: 205px;
+  height: 75px;
+  border: 1px solid #c5dfff65;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  box-shadow: 0 0 20px #8cbaff22;
+}
+
+.ring::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dcecff;
+  box-shadow: 0 0 12px white;
+  top: 7px;
+  right: 25px;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+.eyebrow {
+  color: #9dbbe9;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(38px, 8vw, 72px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  max-width: 750px;
+}
+
+h1 span {
+  color: #a8caff;
+  font-style: italic;
+}
+
+.description {
+  max-width: 370px;
+  margin-top: 22px;
+  color: #a7b3c9;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+button {
+  margin-top: 34px;
+  padding: 15px 26px;
+  color: white;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border: 1px solid #ffffff35;
+  border-radius: 50px;
+  background: linear-gradient(120deg, #ffffff20, #ffffff08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: inset 0 1px #ffffff30, 0 8px 30px #0004;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+button:hover, button:active {
+  transform: translateY(-3px);
+  background: #ffffff25;
+  box-shadow: 0 0 30px #8cbaff35;
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
+  color: #73829d;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+#message {
+  margin-top: 24px;
+  color: #c5d9ff;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  opacity: 0;
+  transition: opacity .5s;
+}
+
+#message.show {
+  opacity: 1;
+}
+
+@media (max-width: 500px) {
+  nav { margin-top: 16px; }
+  .orbit { transform: scale(.9); margin-bottom: 30px; }
+  h1 { letter-spacing: -1px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<nav>
+  <div class="logo">B · S · S</div>
+  <div class="nav-label">A UNIVERSE OF OUR OWN</div>
+</nav>
+
+<main>
+  <div class="orbit">
+    <div class="ring"></div>
+    <div class="sun"></div>
+  </div>
+
+  <div class="eyebrow">SOMEWHERE IN THE INFINITE</div>
+
+  <h1>Between the <span>sun</span><br>and the stars.</h1>
+
+  <p class="description">
+    A little universe beyond the ordinary.
+    A place to pause, explore, and get lost
+    somewhere between reality and imagination.
+  </p>
+
+  <button onclick="reveal()">EXPLORE THE UNIVERSE ↗</button>
+
+  <div id="message">
+    "Even the stars need darkness to shine."
+  </div>
+</main>
+
+<footer>
+  MADE OF LIGHT · DREAMS · INFINITY
+</footer>
+
+<script>
+const starField = document.getElementById('stars');
+
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.animationDelay = Math.random() * 4 + 's';
+  star.style.animationDuration = (2 + Math.random() * 4) + 's';
+  starField.appendChild(star);
+}
+
+function reveal() {
+  const message = document.getElementById('message');
+  message.classList.toggle('show');
+}
+</script>
+
+</body>
+</html>
